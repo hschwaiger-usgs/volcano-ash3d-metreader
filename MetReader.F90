@@ -2604,6 +2604,9 @@
       elseif (MR_iwindformat == 35)then
          ! NOAA CORe : Conventional Observation Reanalysis
          ! https://wpo.noaa.gov/ncep-introduces-operational-reanalysis-for-climate-monitoring-core/
+         !  To download individual files, use:
+         ! wget --no-check-certificate -N https://osdf-director.osg-htc.org/ncar/gdex/d090004/3hour_pgb/2026/pgb.2026092603.grb
+
 
         do io=1,MR_nio;if(MR_VB(io) <= verbosity_info)then
           write(outlog(io),*)"  NWP format to be used = ",MR_iwindformat,&

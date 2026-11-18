@@ -182,14 +182,14 @@ fi
 mv temp.gif trajectory_${SUB}.gif
 
 # Clean up temporary files
-#if [ "$CLEANFILES" == "T" ]; then
-#   rm -f *.grd *.lev
-#   rm -f caption*.txt cities.xy map_range*txt legend_positions*txt
-#   rm -f temp.*
-#   rm -f gmt.conf gmt.history
-#   rm -f world_cities.txt
-#   rm -f legend*png
-#fi
+if [ "$CLEANFILES" == "T" ]; then
+   rm -f *.grd *.lev
+   rm -f caption*.txt cities.xy map_range*txt legend_positions*txt
+   rm -f temp.*
+   rm -f gmt.conf gmt.history
+   rm -f world_cities.txt
+   rm -f legend*png
+fi
 
 echo "exiting GMT_plot_traj.sh with status $rc"
 exit $rc
