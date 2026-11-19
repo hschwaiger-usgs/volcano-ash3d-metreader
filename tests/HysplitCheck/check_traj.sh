@@ -8,13 +8,22 @@
 # and see how far off MetTraj is from Hysplit.
 
 # Get today's Hysplit run for volc 1
-infile="volc1_GFS_006.txt"
-wget https://www.ready.noaa.gov/data/web/trajectory/volcanoes/${infile}
+volcID=1
+FCHour="006"
+ReadySite="https://www.ready.noaa.gov/data/web/trajectory/volcanoes/"
+namefile="volc${volcID}.txt"
+infile="volc${volcID}_GFS_${FCHour}.txt"
+wget ${ReadySite}${namefile}
+wget ${ReadySite}${infile}
+vname=`cat ${namefile}`
 
+# Get the start and end forecast packages from the header
 FC1=`sed -n 2p ${infile} | tr -s ' ' | cut -d' ' -f6`
 FC2=`sed -n 3p ${infile} | tr -s ' ' | cut -d' ' -f6`
 
+# Snip out the specifications on the level
 head -11 ${infile} | tail -7 > tmp.txt
+# Extract the year, month, day, hour, and lon/lat
 YY=`head -1 tmp.txt | tr -s ' ' | cut -d' ' -f2`
 MM=`head -1 tmp.txt | tr -s ' ' | cut -d' ' -f3`
 DD=`head -1 tmp.txt | tr -s ' ' | cut -d' ' -f4`
@@ -40,6 +49,8 @@ LEV4km=$(echo "scale=3; $LEV4 / 1000.0" | bc -l)
 LEV5km=$(echo "scale=3; $LEV5 / 1000.0" | bc -l)
 LEV6km=$(echo "scale=3; $LEV6 / 1000.0" | bc -l)
 LEV7km=$(echo "scale=3; $LEV7 / 1000.0" | bc -l)
+
+echo "$vname $YYYY $MM $DD $HH" > title.txt
 
 # Reformat Hysplit data
 dln=12  # start of data section of volc1_GFS_006.txt
@@ -68,9 +79,9 @@ done
 echo "/opt/USGS/bin/MetTraj_F ${LON} ${LAT} ${YYYY} ${MM} ${DD} ${HHH} 6.0 7 ${LEV1km} ${LEV2km} ${LEV3km} ${LEV4km} ${LEV5km} ${LEV6km} ${LEV7km} "
 /opt/USGS/bin/MetTraj_F ${LON} ${LAT} ${YYYY} ${MM} ${DD} ${HHH} 6.0 7 ${LEV1km} ${LEV2km} ${LEV3km} ${LEV4km} ${LEV5km} ${LEV6km} ${LEV7km}
 
-rm map_range_traj.txt tmp.txt
+#rm map_range_traj.txt tmp.txt
 echo "Hysplit is using Forecast packages ${FC1} and ${FC2}"
 echo "Make sure that MetTraj_F is using the correct windfile for comparison."
 echo "To plot the results, run the octave script plot_trajHysplit.m"
-
+echo "or the gnuplot script plot_trajHysplit.gnu"
 
