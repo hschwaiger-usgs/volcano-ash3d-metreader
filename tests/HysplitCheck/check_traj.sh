@@ -82,6 +82,10 @@ echo "/opt/USGS/bin/MetTraj_F ${LON} ${LAT} ${YYYY} ${MM} ${DD} ${HHH} 6.0 7 ${L
 #rm map_range_traj.txt tmp.txt
 echo "Hysplit is using Forecast packages ${FC1} and ${FC2}"
 echo "Make sure that MetTraj_F is using the correct windfile for comparison."
-echo "To plot the results, run the octave script plot_trajHysplit.m"
-echo "or the gnuplot script plot_trajHysplit.gnu"
+
+echo "Plotting results, with gnuplot script plot_trajHysplit.gnu"
+
+gnuplot plot_trajHysplit.gnu
+mv Traj_Hysplit.png Traj_Hysplit_volc${volcID}_${YYYY}${MM}${DD}${HH}.png
+
 

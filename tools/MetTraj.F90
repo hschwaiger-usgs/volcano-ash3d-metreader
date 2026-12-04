@@ -52,7 +52,7 @@
 
       use MetReader,       only : &
          MR_nio,MR_VB,outlog,errlog,verbosity_error,verbosity_info,verbosity_production,&
-         dx_met_const,dy_met_const,x_fullmet_sp,y_fullmet_sp,nx_fullmet,ny_fullmet, &
+         MR_dx_met,MR_dy_met,dx_met_const,dy_met_const,x_fullmet_sp,y_fullmet_sp,nx_fullmet,ny_fullmet, &
          IsLatLon_MetGrid,Met_iprojflag,Met_lam0,Met_phi0,Met_phi1,Met_phi2,Met_k0,Met_Re,&
          MR_Save_Velocities,MR_iwindformat,y_inverted, &
            MR_Initialize_Met_Grids,&
@@ -279,19 +279,12 @@
           ! Most cases should use this branch
           dx = dx_met_const
           dy = dy_met_const
-
-          ! HFS: reconsider this. Maybe use a finer interpolation for coarse met grids
-
-
         else
-          if(IsLatLon_MetGrid)then
-            ! Absent other information, choose 0.25 degree for lon/lat cases
-            dx = 0.25_sp
-            dy = dx
-          else
-            dx = 10.0_sp
-            dy = dx
-          endif
+          ! This might cause problems for significantly irregular grids, but for
+          ! lightly irregular (e.g. Gaussian), this works fine in selecting the
+          ! domain.
+          dx = minval(abs(MR_dx_met))
+          dy = minval(abs(MR_dy_met))
         endif
       endif
 
@@ -313,9 +306,9 @@
           xwidth = 50.0_sp
           ywidth = 30.0_sp
         elseif(Simtime_in_hours <= 30.0_dp)then
-          ! +-35 in lon ; +-20 in lat
-          xwidth = 70.0_sp
-          ywidth = 40.0_sp
+          ! +-45 in lon ; +-30 in lat
+          xwidth = 90.0_sp
+          ywidth = 60.0_sp
         else
           ! Full globe
           xwidth = 360.0_sp
@@ -1336,7 +1329,7 @@
       real(kind=dp) :: FC_Archive_StartHour
 
       character (len=100) :: WINDROOT
-      character (len=80)  :: WindFile
+      character (len= 80) :: WindFile
       character (len= 47) :: string1,string2
 
       integer :: i,ii
@@ -1483,15 +1476,15 @@
             igrid   = 170
             idf     = 3
             ! Set number of windfiles to be 8 times the number of days
-            iwfiles = (ceiling(Simtime_in_hours/24.0) + 1)*8
+            iwfiles = (ceiling(Simtime_in_hours/24.0) + 2)*8
 
             call MR_Allocate_FullMetFileList(iw,iwf,igrid,idf,iwfiles)
 
             ii = 0
             ! need to figure out the day,month,year
-            iy = inyear
-            im = inmonth
-            id = inday
+            iy = HS_YearOfEvent(Met_needed_StartHour,MR_BaseYear,MR_useLeap)
+            im = HS_MonthOfEvent(Met_needed_StartHour,MR_BaseYear,MR_useLeap)
+            id = HS_DayOfEvent(Met_needed_StartHour,MR_BaseYear,MR_useLeap)
             CORe_Hours1900 = HS_hours_since_baseyear(iy,im,id,0.0_8,MR_BaseYear,MR_useLeap)
 
             do i=1,MR_iwindfiles
