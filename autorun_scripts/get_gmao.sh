@@ -51,7 +51,20 @@ else
   echo "Downloading file: ${filename}"
 fi
 
+SERVER="https://portal.nccs.nasa.gov/datashare/gmao_ops/pub/fp/forecast"
+
+WGETOPT='--password=""'
+
+rc=0
 NASADATAHOME="${WINDROOT}/NASA/GEOS"
+install -d ${NASADATAHOME}
+if [[ $? -ne 0 ]] ; then
+   echo "Error:  Download directory ${NASADATAHOME} cannot be"
+   echo "        created or has insufficient write permissions."
+   rc=$((rc + 1))
+   exit $rc
+fi
+
 #name of directory containing current files
 FC_day=${NASADATAHOME}/${yearmonthday}
 
@@ -59,4 +72,9 @@ FC_day=${NASADATAHOME}/${yearmonthday}
 mkdir -p $FC_day
 cd $FC_day
 
-wget --password="" ftp://gmao_ops@ftp.nccs.nasa.gov/fp/forecast/Y${YYYY}/M${MM}/D${DD}/H00/GEOS.fp.fcst.inst3_3d_asm_Np.${YYYY}${MM}${DD}_00+${YYYY}${MM}${DD}_${HH}00.V01.nc4
+INFILE=GEOS.fp.fcst.inst3_3d_asm_Np.${YYYY}${MM}${DD}_00+${YYYY}${MM}${DD}_${HH}00.V01.nc4
+fileURL=${SERVER}/Y${YYYY}/M${MM}/D${DD}/H00/${INFILE}
+
+wget ${WGETOPT} ${fileURL}
+
+

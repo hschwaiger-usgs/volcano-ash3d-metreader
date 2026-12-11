@@ -21,16 +21,31 @@
 # Shell script that downloads Reanalysis data files (from RDA) for the date supplied
 # on the command line.
 
-YYYY=$1
-MM=$2
-DD=$3
+# Check environment variables WINDROOT and USGSROOT
+#  WINDROOT = location where the downloaded windfiles will be placed.
+#  USGSROOT = location where the MetReader tools and scripts were placed.
+# Please edit these to suit your system or ensure WINDROOT/USGSROOT are set as environment
+# variables in ${HOME}/.bash_profile or ${HOME}/.bashrc
+if [ -z ${WINDROOT} ];then
+ # default location
+ WINDROOT="/data/WindFiles"
+fi
+if [ -z ${USGSROOT} ];then
+ # default location
+ USGSROOT="/opt/USGS"
+fi
 
 if [ $# -eq 0 ]
   then
   echo "No arguments supplied"
   echo "Usage: get_NWP_testfiles_RA_rdancep.sh YYYY MM DD"
-  exit
+  exit 1
+else
+  YYYY=$1
+  MM=$2
+  DD=$3
 fi
+
 
 # You can override the date here:
 #YYYY=2018
@@ -39,10 +54,16 @@ fi
 
 YYYYMMDD=${YYYY}${MM}${DD}
 # Where to store the downloads
-DATAHOME="/data/NWP_testfiles/Reanalysis/NetCDF"
+DATAHOME="${WINDROOT}/NWP_testfiles/Reanalysis/NetCDF"
 mkdir -p ${DATAHOME}/${YYYYMMDD}
 cd ${DATAHOME}/${YYYYMMDD}
-WGETOPT="--no-check-certificate --tries=50"
+
+WGETOPT="--tries=50"
+# If you get a certificate error, update your system's trusted root certificates
+#  sudo dnf install ca-certificates
+#  sudo update-ca-trust
+# Or you can disable certificate checking as a wget options (not recommended)
+#WGETOPT="--no-check-certificate --tries=50"
 
 #---------------------------------------
 #  ERA5
@@ -70,6 +91,4 @@ NARR_remote="${UCARSERVER}/d608000/NARRraw/${YYYY}${MM}"
 # ~ 445 Mb for 1-day of data
 # iwf = 3
 wget ${WGETOPT} ${NARR_remote}/merged_AWIP32.${YYYYMMDD}.tar
-
-
 

@@ -48,7 +48,7 @@ if [ $# -eq 0 ]
   then
   echo "No arguments supplied"
   echo "Usage: probe_volc.sh product FCpackage"
-  echo "       where Resolution = gfs1p00, gfs0p50, gfs0p25, or nam091"
+  echo "       where Resolution = gfs1p00, gfs0p50, or gfs0p25"
   echo "             FCpackage  = 0, 6, 12, or 18"
   exit
 fi
@@ -68,15 +68,9 @@ case ${PROD} in
  gfs1p00)
   echo "GFS 1.00 degree"
   ;;
- nam091)
-  echo "NAM 2.95 km"
-  HourMax=34
-  #HourMax=1
-  HourStep=1
-  ;;
  *)
   echo "Product not recognized"
-  echo "Valid values: gfs0p25, gfs0p50, gfs1p00, nam092"
+  echo "Valid values: gfs0p25, gfs0p50, gfs1p00"
   exit
 esac
 
@@ -115,7 +109,6 @@ SCRIPTDIR="${USGSROOT}/bin/autorun_scripts"
 
 #####  This is where the output files will be written
 SONDEDIR="${WINDROOT}/sonde"
-SONDEDIR="/data/www/vsc-ash.wr.usgs.gov/sonde"
 SONDEDIR="/var/www/html/sonde"
 mkdir -p ${SONDEDIR}
 # First, we copy the master list from /opt/USGS/share/ to the sonde directory
@@ -159,16 +152,9 @@ do
       WINDFILE=${yearmonthday}${FChour}.f${hour}.nc
       CLOUD="ncks -C -d lon,${lon} -d lat,${lat} -H -Q -s '%f ' -v Total_cloud_cover_isobaric ${WINDFILE} > Cloud.dat"
       ;;
-     nam091)
-      hour=`echo "${hour}" | cut -c2-3`
-      ARGS="1 1 $lon $lat F 4 1 2 3 5 4 13 3"
-      WINDPATH=${WINDROOT}/nam/091/${yearmonthday}_${FChour}
-      WINDFILE=nam.t00z.alaskanest.hiresf${hour}.tm00.loc.grib2
-      CLOUD="touch Cloud.dat"
-      ;;
      *)
       echo "Product not recognized"
-      echo "Valid values: gfs0p25, gfs0p50, gfs1p00, nam092"
+      echo "Valid values: gfs0p25, gfs0p50, gfs1p00"
       exit
     esac
   

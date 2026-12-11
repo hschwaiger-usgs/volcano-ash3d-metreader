@@ -37,15 +37,11 @@ fi
 
 GFS_retain=17
 ECMWF_retain=4
-NAM196_retain=4
-NAM091_retain=2
 MetProf_retain=30
 Hysplit_retain=7
 
 GFSDATAHOME="${WINDROOT}/gfs"
 ECMWFDATAHOME="${WINDROOT}/ecmwf"
-NAM196DATAHOME="${WINDROOT}/nam/196"
-NAM091DATAHOME="${WINDROOT}/nam/091"
 METPROFDATAHOME="${WINDROOT}/MetProfiles"
 HYSPLITDATAHOME="${WINDROOT}/Hysplit_traj"
 
@@ -57,12 +53,6 @@ find ${GFSDATAHOME} -type d -empty -exec rmdir '{}' \;
 echo "Deleting all ECMWF windfiles older than ${ECMWF_retain} days"
 find ${ECMWFDATAHOME} -type f -mtime +${ECMWF_retain} -exec rm '{}' \;
 find ${ECMWFDATAHOME} -type d -empty -exec rmdir '{}' \;
-echo "Deleting all nam-HI windfiles older than ${NAM196_retain} days"
-find ${NAM196DATAHOME} -type f -mtime +${NAM196_retain} -exec rm '{}' \;
-find ${NAM196DATAHOME} -type d -empty -exec rmdir '{}' \;
-echo "Deleting all nam-AK windfiles older than ${NAM091_retain} days"
-find ${NAM091DATAHOME} -type f -mtime +${NAM091_retain} -exec rm '{}' \;
-find ${NAM091DATAHOME} -type d -empty -exec rmdir '{}' \;
 
 echo "Deleting all Met Sonde files older than ${MetProf_retain} days"
 find ${METPROFDATAHOME} -type f -mtime +${MetProf_retain} -exec rm '{}' \;
@@ -76,12 +66,6 @@ echo `ls -l ${GFSDATAHOME}`
 echo "------------------------------------------------------------"
 echo "ECMWF directories remaining:"
 echo `ls -l ${ECMWFDATAHOME}`
-echo "------------------------------------------------------------"
-echo "NAM196 directories remaining:"
-echo `ls -l ${NAM196DATAHOME}`
-echo "------------------------------------------------------------"
-echo "NAM091 directories remaining:"
-echo `ls -l ${NAM091DATAHOME}`
 echo "------------------------------------------------------------"
 
 echo "------------------------------------------------------------"

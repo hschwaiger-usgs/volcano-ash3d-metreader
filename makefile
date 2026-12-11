@@ -139,8 +139,6 @@ AUTOSCRIPTS = \
  autorun_scripts/autorun_core.sh                  \
  autorun_scripts/get_core.sh                      \
  autorun_scripts/get_core.py                      \
- autorun_scripts/autorun_nam.sh                   \
- autorun_scripts/get_nam.sh                       \
  autorun_scripts/autorun_NCEP_50YearReanalysis.sh \
  autorun_scripts/get_NCEP_50YearReanalysis.sh     \
  autorun_scripts/grib2nc.sh                       \
@@ -260,14 +258,12 @@ uninstall:
 	rm -f $(INSTALLDIR)/bin/MetProbe
 	rm -f $(INSTALLDIR)/bin/MR_ASCII_check
 	rm -f $(INSTALLDIR)/bin/autorun_scripts/autorun_gfs.sh
-	rm -f $(INSTALLDIR)/bin/autorun_scripts/autorun_nam.sh
 	rm -f $(INSTALLDIR)/bin/autorun_scripts/autorun_ecmwf.sh
 	rm -f $(INSTALLDIR)/bin/autorun_scripts/autorun_NCEP_50YearReanalysis.sh
 	rm -f $(INSTALLDIR)/bin/autorun_scripts/autorun_core.sh
 	rm -f $(INSTALLDIR)/bin/autorun_scripts/get_core.sh
 	rm -f $(INSTALLDIR)/bin/autorun_scripts/get_core.py
 	rm -f $(INSTALLDIR)/bin/autorun_scripts/get_gfs.sh
-	rm -f $(INSTALLDIR)/bin/autorun_scripts/get_nam.sh
 	rm -f $(INSTALLDIR)/bin/autorun_scripts/get_ecmwf.sh
 	rm -f $(INSTALLDIR)/bin/autorun_scripts/get_NCEP_50YearReanalysis.sh
 	rm -f $(INSTALLDIR)/bin/autorun_scripts/convert_gfs.sh
@@ -276,6 +272,7 @@ uninstall:
 	rm -f $(INSTALLDIR)/bin/autorun_scripts/prune_windfiles.sh
 	rm -f $(INSTALLDIR)/bin/autorun_scripts/get_gmao.sh
 	rm -f $(INSTALLDIR)/bin/autorun_scripts/probe_volc.sh
+	rmdir $(INSTALLDIR)/bin/autorun_scripts
 	rm -f $(INSTALLDIR)/bin/GMT_plot_traj.sh
 	rm -f $(INSTALLDIR)/share/volc_NOVAC.txt
 

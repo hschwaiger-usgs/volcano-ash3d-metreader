@@ -21,7 +21,7 @@
 # Shell script that downloads hrrr data files (CONUS or AK) for the date supplied
 # on the command line.
 # This script is called from autorun_hrrr.sh and takes three command-line arguments
-#   get_hrrr.sh HRRR YYYYMMDD HR
+#   get_hrrr.sh HRRR YYYYMMDD FC
 
 # Check environment variables WINDROOT and USGSROOT
 #  WINDROOT = location where the downloaded windfiles will be placed.
@@ -37,15 +37,31 @@ if [ -z ${USGSROOT} ];then
  USGSROOT="/opt/USGS"
 fi
 
-HRRR=$1
-yearmonthday=$2
-FChour=$3
-SERVER="https://nomads.ncep.noaa.gov/pub/data/nccf/com/hrrr/prod"
-WGETOPT="--no-check-certificate --tries=50"
+if [ $# -eq 0 ]
+  then
+  echo "No arguments supplied"
+  echo "Usage: get_hrrr.sh DOM YYYYMMDD FCpackage"
+  echo "       where DOM = 1 (CONUS) or 2 (AK)"
+  echo "             YYYYMMDD   = date"
+  echo "             FCpackage  = 0, 6, 12, or 18"
+  exit 1
+else
+  HRRR=$1
+  yearmonthday=$2
+  FChour=$3
+fi
 
+SERVER="https://nomads.ncep.noaa.gov/pub/data/nccf/com/hrrr/prod"
+
+WGETOPT="--tries=50"
+# If you get a certificate error, update your system's trusted root certificates
+#  sudo dnf install ca-certificates
+#  sudo update-ca-trust
+# Or you can disable certificate checking as a wget options (not recommended)
+#WGETOPT="--no-check-certificate --tries=50"
 
 echo "------------------------------------------------------------"
-echo "running get_hrrr.sh script for $yearmonthday ${FChour}"
+echo "running get_hrrr.sh script for $HRRR $yearmonthday ${FChour}"
 echo `date`
 echo "------------------------------------------------------------"
 t0=`date`
@@ -65,7 +81,7 @@ case ${HRRR} in
   HourMax=40
   HourStep=1
 #        hrrr.t00z.wrfprsf00.ak.grib2
-  DirPre="ak"
+  DirPre="alaska"
   FilePre="hrrr.t${FChour}z.wrfprsf"
   FilePost=".ak.grib2"
   ;;
@@ -75,6 +91,7 @@ case ${HRRR} in
   exit
 esac
 
+rc=0
 HRRRDATAHOME="${WINDROOT}/hrrr/${DirPre}"
 install -d ${HRRRDATAHOME}
 if [[ $? -ne 0 ]] ; then
@@ -120,6 +137,6 @@ t1=`date`
 echo "download start: $t0"
 echo "download   end: $t1"
 echo "++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++"
-echo "finished get_hrrr.sh ${yearmonthday} ${FChour}"
+echo "finished get_hrrr.sh ${HRRR} ${yearmonthday} ${FChour}"
 echo `date`
 echo "++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++"

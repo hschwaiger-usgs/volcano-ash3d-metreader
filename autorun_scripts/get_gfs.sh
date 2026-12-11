@@ -21,8 +21,8 @@
 # Shell script that downloads gfs data files (1, 0.5, or 0.25 deg.) for the date supplied
 # on the command line.
 # This script is called from autorun_gfs.sh and takes three command-line arguments
-#   get_gfs.sh RES YYYYMMDD HR
-
+#   get_gfs.sh RES YYYYMMDD FC
+#
 # Check environment variables WINDROOT and USGSROOT
 #  WINDROOT = location where the downloaded windfiles will be placed.
 #  USGSROOT = location where the MetReader tools and scripts were placed.
@@ -37,8 +37,6 @@ if [ -z ${USGSROOT} ];then
  USGSROOT="/opt/USGS"
 fi
 
-GFSDATAHOME="${WINDROOT}/gfs"
-
 if [ $# -eq 0 ]
   then
   echo "No arguments supplied"
@@ -46,17 +44,21 @@ if [ $# -eq 0 ]
   echo "       where Resolution = 1p00, 0p50, or 0p25"
   echo "             YYYYMMDD   = date"
   echo "             FCpackage  = 0, 6, 12, or 18"
-  exit
+  exit 1
+else
+  RES=$1
+  yearmonthday=$2
+  FChour=$3
 fi
 
-RES=$1
-yearmonthday=$2
-FChour=$3
-
 SERVER="https://nomads.ncep.noaa.gov/pub/data/nccf/com/gfs/prod"
-#SERVER="ftp://ftp.ncep.noaa.gov/pub/data/nccf/com/gfs/prod"
 
-WGETOPT="--no-check-certificate --tries=50"
+WGETOPT="--tries=50"
+# If you get a certificate error, update your system's trusted root certificates
+#  sudo dnf install ca-certificates
+#  sudo update-ca-trust
+# Or you can disable certificate checking as a wget options (not recommended)
+#WGETOPT="--no-check-certificate --tries=50"
 
 echo "------------------------------------------------------------"
 echo "running get_gfs.sh ${RES} ${yearmonthday} ${FChour}"
@@ -91,7 +93,6 @@ case ${RES} in
   echo "Valid values: 0p25, 0p50, 1p00"
   exit
 esac
-
 
 rc=0
 GFSDATAHOME="${WINDROOT}/gfs"

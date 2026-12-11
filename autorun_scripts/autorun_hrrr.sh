@@ -78,7 +78,7 @@ case ${FC} in
   FChourR="18.0"
   ;;
  *)
-  echo "NAM forecast package not recognized"
+  echo "HRRR forecast package not recognized"
   echo "Valid values: 0, 6, 12, 18"
   exit
 esac
@@ -86,7 +86,7 @@ esac
 yearmonthday=`date -u +%Y%m%d`
 
 echo "------------------------------------------------------------"
-echo "running autorun_nam script : ${NAM} ${yearmonthday} ${FChour}"
+echo "running autorun_hrrr script : HRRR ${DOM} ${yearmonthday} ${FChour}"
 echo "------------------------------------------------------------"
 
 SCRIPTDIR="${USGSROOT}/bin/autorun_scripts"
@@ -95,5 +95,5 @@ SCRIPTDIR="${USGSROOT}/bin/autorun_scripts"
 echo "  Calling ${SCRIPTDIR}/get_hrrr.sh ${DOM} ${yearmonthday} ${FChour}"
 ${SCRIPTDIR}/get_hrrr.sh ${DOM} ${yearmonthday} ${FChour}
 echo "++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++"
-echo "finished autorun_nam script"
+echo "finished autorun_hrrr script"
 echo "++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++"

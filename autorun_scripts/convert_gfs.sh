@@ -181,7 +181,7 @@ do
      fi
      echo "Converting ${gfsfile} to ${netcdffile}"
      # Note: nc4 is significantly smaller, but the direct conversion to nc4 from netcdf-java via the flag -netcdf4
-     #       results in incompatible files.  Here, we use netcdf-java to product a temporary file, then convert
+     #       results in incompatible files.  Here, we use netcdf-java to produce a temporary file, then convert
      #       to nc4 with nccopy
      echo "java -Xmx2048m -classpath ${NCJv} ucar.nc2.dataset.NetcdfDataset -in ${gfsfile} -out ${netcdffile} -IsLargeFile"
      if [ $NCv -eq 4 ]
@@ -260,15 +260,6 @@ do
   t=$((t+3))
 done
 
-#cd ${GFSDATAHOME}
-#if test -f "${USGSROOT}/bin/ncGFS4_2_pf"; then
-#  PUFFDATAHOME="${WINDROOT}/puff/gfs/"
-#  mkdir -p ${PUFFDATAHOME}
-#  ${USGSROOT}/bin/ncGFS4_2_pf gfslist.txt
-#  echo "mv Puff__GFS_______pf.nc ${PUFFDATAHOME}/${yearmonthday}${FChour}_gfs.nc"
-#  mv Puff__GFS_______pf.nc ${yearmonthday}${FChour}_gfs.nc
-#  mv ${yearmonthday}${FChour}_gfs.nc ${PUFFDATAHOME}/${yearmonthday}${FChour}_gfs.nc
-#fi
 
 echo "removing *.ncml, *.ncx2, and *.gbx9 files"
 echo "rm ${GFSDATAHOME}/${FC_day}/*.ncml ${GFSDATAHOME}/${FC_day}/*.gbx9"

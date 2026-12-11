@@ -4,6 +4,9 @@
 #!/usr/bin/env python3
 #!/usr/bin/env python
 #
+# Note: This file is a modified version of https://ftp.cpc.ncep.noaa.gov/CORe/get_core/get_core.py
+#       The modifications are to force IPV4
+#
 # Public Domain 7/2025 Wesley Ebisuzaki
 #
 # Python v3.6+ program for downloading data from the

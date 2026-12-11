@@ -39,73 +39,69 @@ if [ -z ${USGSROOT} ];then
  USGSROOT="/opt/USGS"
 fi
 
+if [ $# -eq 0 ]
+  then
+  echo "No arguments supplied"
+  echo "Usage: get_NCEP_50YearReanalysis.sh YYYY"
+  echo "             YYYY       = year"
+  exit 1
+else
+  YYYY=$1
+   echo "year=$YYYY"
+fi
+
+SERVER="https://www.esrl.noaa.gov/psd/thredds/fileServer/Datasets/ncep.reanalysis/pressure"
+
+WGETOPT="--tries=50"
+# If you get a certificate error, update your system's trusted root certificates
+#  sudo dnf install ca-certificates
+#  sudo update-ca-trust
+# Or you can disable certificate checking as a wget options (not recommended)
+#WGETOPT="--no-check-certificate --tries=50"
+
 echo "------------------------------------------------------------"
 echo "running get_NCEP_50YearReanalysis.sh for year $1"
 echo `date`
 echo "------------------------------------------------------------"
-
-starttime=`date`                  #record when we're starting the download
-echo "starting get_NCEP_getyear.sh at $starttime"
+t0=`date`
 
 rc=0
 NCEPDATAHOME="${WINDROOT}/NCEP"
-#if [[ -d ${NCEPDATAHOME} ]] ; then
-#   echo "Error:  Download directory ${NCEPDATAHOME} does not exist"
-#   rc=$((rc + 1))
-#   exit $rc
-#fi
-echo "NCEPDATAHOME=$NCEPDATAHOME"
-
-#get year
-if [[ $1 -eq '' ]]; then
-   echo "Error: you need to provide your desired year as an argument"
-   exit 1
-else
-   y=$1
-   echo "year=$y"
+install -d ${NCEPDATAHOME}
+if [[ $? -ne 0 ]] ; then
+   echo "Error:  Download directory ${NCEPDATAHOME} cannot be"
+   echo "        created or has insufficient write permissions."
+   rc=$((rc + 1))
+   exit $rc
 fi
 
-#Make sure the destination directory exists
-#echo "making sure the directory for year ${y} exists"
-#if [ ! -r "${NCEPDATAHOME}/${y}" ]         
-#then
-#   echo "Error: Directory ${NCEPDATAHOME}/${y} does not exist"
-#   exit 1
-#else
-#   echo "Good.  It does."
-#   echo "Copying contents of ${NCEPDATAHOME}/${y} to ${NCEPDATAHOME}/backup"
-#   cp -v ${NCEPDATAHOME}/${y}/* ${NCEPDATAHOME}/backup
-#   echo "all done copying files"
-#fi
+#******************************************************************************
+#START EXECUTING
 
-#if test -r ${NCEPDATAHOME}/dbuffer
-#then
-#    echo "moving to ${NCEPDATAHOME}/dbuffer"
-    cd ${NCEPDATAHOME}/dbuffer
-#  else
-#    echo "error: ${NCEPDATAHOME}/dbuffer does not exist."
-#    exit 1
-#fi
+#go to correct directory
+cd ${NCEPDATAHOME}/dbuffer
 
 var=( air hgt omega shum uwnd vwnd )
 for (( i=0;i<=5;i++))
 do
- echo "wget http://www.esrl.noaa.gov/psd/thredds/fileServer/Datasets/ncep/${var[i]}.${y}.nc"
- wget --tries=50 http://www.esrl.noaa.gov/psd/thredds/fileServer/Datasets/ncep.reanalysis/pressure/${var[i]}.${y}.nc
- mv ${NCEPDATAHOME}/dbuffer/${var[i]}.${y}.nc ${NCEPDATAHOME}/${y}/${var[i]}.${y}.nc       #overwrite older file
+  INFILE="${var[i]}.${YYYY}.nc"
+  fileURL="${SERVER}/${fileURL}"
+  echo "wget ${WGETOPT} ${fileURL}"
+  time wget ${WGETOPT} ${fileURL}
+  mv ${NCEPDATAHOME}/dbuffer/${var[i]}.${YYYY}.nc ${NCEPDATAHOME}/${YYYY}/${var[i]}.${YYYY}.nc       #overwrite older file
 done
 
-echo "Finished downloading."
-endtime=`date`
 
-echo "download started at $starttime"
-echo "download ended at $endtime"
+echo "finished downloading NCEP wind files"
+t1=`date`
+echo "download start: $t0"
+echo "download   end: $t1"
 echo "Checking files for valid values and time steps"
 ${USGSROOT}/bin/MetCheck 25 2 ${NCEPDATAHOME} ${y}
 if [[ $? -eq 0 ]]; then
    cat MetCheck_log.txt >> ${NCEPDATAHOME}/${y}/${validlist}
 fi
 echo "++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++"
-echo "finished get_NCEP_50YearReanalysis.sh"
+echo "finished get_NCEP_50YearReanalysis.sh $YYYY"
 echo `date`
 echo "++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++"

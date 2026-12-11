@@ -10,6 +10,7 @@
 # Get today's Hysplit run for volc 1
 volcID=1
 FCHour="006"
+LocalServer="/var/www/html/share/TrajComp"
 ReadySite="https://www.ready.noaa.gov/data/web/trajectory/volcanoes/"
 namefile="volc${volcID}.txt"
 infile="volc${volcID}_GFS_${FCHour}.txt"
@@ -86,6 +87,13 @@ echo "Make sure that MetTraj_F is using the correct windfile for comparison."
 echo "Plotting results, with gnuplot script plot_trajHysplit.gnu"
 
 gnuplot plot_trajHysplit.gnu
-mv Traj_Hysplit.png Traj_Hysplit_volc${volcID}_${YYYY}${MM}${DD}${HH}.png
+mv Traj_Hysplit.png ${LocalServer}/TH_${YYYY}${MM}${DD}${HH}_v${volcID}.png
 
+# clean up
+rm -f ftraj*.dat
+rm -f htraj*.dat
+rm -f map_range_traj.txt
+rm -r title.txt
+rm -f tmp.txt
+rm -f volc1*.txt
 

@@ -18,11 +18,11 @@
 #      and its documentation for any purpose.  We assume no responsibility to provide
 #      technical support to users of this software.
 
-# Shell script that downloads ecmwf data files (only 0.25 deg.) for the date supplied
-# on the command line.
+# Shell script that downloads ecmwf data files for the date supplied on the command line.
+# Only the 0.25 degree product is implemented.
 # This script is called from autorun_ecmwf.sh and takes three command-line arguments
 #   get_ecmwf.sh RES YYYYMMDD HR
-
+#
 # Check environment variables WINDROOT and USGSROOT
 #  WINDROOT = location where the downloaded windfiles will be placed.
 #  USGSROOT = location where the MetReader tools and scripts were placed.
@@ -37,8 +37,6 @@ if [ -z ${USGSROOT} ];then
  USGSROOT="/opt/USGS"
 fi
 
-ECMWFDATAHOME="${WINDROOT}/ecmwf"
-
 if [ $# -eq 0 ]
   then
   echo "No arguments supplied"
@@ -46,16 +44,21 @@ if [ $# -eq 0 ]
   echo "       where Resolution = 1p00, 0p50, or 0p25"
   echo "             YYYYMMDD   = date"
   echo "             FCpackage  = 0, 6, 12, or 18"
-  exit
+  exit 1
+else
+  RES=$1
+  yearmonthday=$2
+  FChour=$3
 fi
-
-RES=$1
-yearmonthday=$2
-FChour=$3
 
 SERVER="https://data.ecmwf.int/forecasts"
 
-WGETOPT="--no-check-certificate --tries=50"
+WGETOPT="--tries=50"
+# If you get a certificate error, update your system's trusted root certificates
+#  sudo dnf install ca-certificates
+#  sudo update-ca-trust
+# Or you can disable certificate checking as a wget options (not recommended)
+#WGETOPT="--no-check-certificate --tries=50"
 
 echo "------------------------------------------------------------"
 echo "running get_ecmwf.sh ${RES} ${yearmonthday} ${FChour}"
@@ -120,7 +123,7 @@ done
 echo "writing last_downloaded.txt"
 echo ${yearmonthday}${FChour} > ${ECMWFDATAHOME}/last_ecmwf_downloaded.txt
 
-echo "finished downloading wind files"
+echo "finished downloading ecmwf wind files"
 t1=`date`
 echo "download start: $t0"
 echo "download   end: $t1"

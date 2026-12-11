@@ -151,17 +151,17 @@
                                        !  1 ASCII profile
                                        !  2 Radiosonde data
                                        !  3 NARR3D 32 km N.America files (32 km)    :: RN ds608.0 cat .b files for surf
-                                       !  4 NAM Regional N.America 221 (32 km)      :: FC nam.t00z.awip3200.tm00.grib2
-                                       !  5 NAM AK 216  (45 km)                     :: FC nam.t00z.awipak00.tm00.grib2
-                                       !  6 NAM Regional 104 (90 km)                :: FC nam.t00z.grbgrd00.tm00.grib2
-                                       !  7 NAM CONUS 212 (40 km)                   :: FC nam.t00z.awip3d00.tm00.grib2
-                                       !  8 NAM CONUS 218 (12 km)                   :: FC nam.t00z.awip1200.tm00.grib2
-                                       !  9 NAM CONUS 227 (5.08 km)                 ::    no longer available; hires is now iwf=14
-                                       ! 10 NAM AK 242 (11.25 km)                   :: FC nam.t00z.awak3d00.tm00.grib2
-                                       ! 11 NAM HI 196 (2.5 km)                     :: FC nam.t00z.hawaiinest.hiresf00.tm00.grib2
-                                       ! 12 NAM AK 198 (5.953 km)                   ::    no longer available; hires is now iwf=13
-                                       ! 13 NAM AK 91 (2.976 km)                    :: FC nam.t00z.alaskanest.hiresf00.tm00.grib2
-                                       ! 14 NAM CONUS 1227 (3.0 km)                 :: FC nam.t00z.conusnest.hiresf00.tm00.grib2
+                                       !XX  4 NAM Regional N.America 221 (32 km)      :: FC nam.t00z.awip3200.tm00.grib2
+                                       !XX  5 NAM AK 216  (45 km)                     :: FC nam.t00z.awipak00.tm00.grib2
+                                       !XX  6 NAM Regional 104 (90 km)                :: FC nam.t00z.grbgrd00.tm00.grib2
+                                       !XX  7 NAM CONUS 212 (40 km)                   :: FC nam.t00z.awip3d00.tm00.grib2
+                                       !XX  8 NAM CONUS 218 (12 km)                   :: FC nam.t00z.awip1200.tm00.grib2
+                                       !XX  9 NAM CONUS 227 (5.08 km)                 ::    no longer available; hires is now iwf=14
+                                       !XX 10 NAM AK 242 (11.25 km)                   :: FC nam.t00z.awak3d00.tm00.grib2
+                                       !XX 11 NAM HI 196 (2.5 km)                     :: FC nam.t00z.hawaiinest.hiresf00.tm00.grib2
+                                       !XX 12 NAM AK 198 (5.953 km)                   ::    no longer available; hires is now iwf=13
+                                       !XX 13 NAM AK 91 (2.976 km)                    :: FC nam.t00z.alaskanest.hiresf00.tm00.grib2
+                                       !XX 14 NAM CONUS 1227 (3.0 km)                 :: FC nam.t00z.conusnest.hiresf00.tm00.grib2
                                        ! 15 HRRR CONUS (3.0 km)                     :: FC hrrr.t00z.wrfprsf00.grib2
                                        ! 16 HRRR AK (3.0 km)                        :: FC hrrr.t00z.wrfprsf00.ak.grib2
                                        ! 20 GFS (  4) 0.5                           :: FC gfs.t00z.pgrb2.0p50.f000
@@ -169,13 +169,13 @@
                                        ! 22 GFS (193) 0.25                          :: FC gfs.t00z.pgrb2.0p25.f000
                                        ! 23 NCEP / DOE reanalysis 2.5 degree files  :: RN ds091.0
                                        ! 24 NASA-MERRA-2 reanalysis 0.625/0.5 degree files
-                                       ! 25 NCEP/NCAR reanalysis 2.5 degree files   :: RN ds090.0  iwind=4 or 5
+                                       !XX 25 NCEP/NCAR reanalysis 2.5 degree files   :: RN ds090.0  iwind=4 or 5
                                        ! 26 JRA-55                                  :: RN ds628.0  iwind=5
                                        ! 27 NOAA-CIRES reanalysis 2.0 degree files  :: RN ds131.2,3  iwind=5
                                        ! 28 ECMWF Interim Reanalysis (ERA-Interim)  :: RN ds627.0  requires catted GRIB files
                                        ! 29 ECMWF ERA5                              :: RN ds633.0  iwind=5
                                        ! 30 ECMWF 20-Century (ERA-20C)              :: RN ds626.0  iwind=5
-                                       ! 31 NAM Caribbean 181 (0.108 deg)           :: FC nam.t00z.afwaca00.tm00.grib2
+                                       !XX 31 NAM Caribbean 181 (0.108 deg)           :: FC nam.t00z.afwaca00.tm00.grib2
                                        ! 32 Air Force Weather Agency subcenter = 0
                                        ! 33 CCSM3.0 Community Atmosphere Model (CAM)
                                        ! 34 ECMWF 0.25 degree forecast              :: FC 20250509000000-0h-oper-fc.grib2
@@ -183,17 +183,6 @@
                                        ! 40 NASA-GEOS Cp                            :: FC GEOS.fp.fcst.inst3_3d_asm_Cp.YYYYMMDD_00+YYYYMMDD_0000.V01.nc4
                                        ! 41 NASA-GEOS Np                            :: FC GEOS.fp.fcst.inst3_3d_asm_Np.YYYYMMDD_00+YYYYMMDD_0000.V01.nc4
                                        ! 50 WRF - output
-                            ! Other NAM forecast files available, but not coded with an iwindformat # (template OK)
-                            !   nam.t00z.afwahi00.tm00.grib2           Grid 182 : HI 0.108-degree
-                            !   nam.t00z.awip2000.tm00.grib2           Grid 215 : CONUS 20 km
-                            !   nam.t00z.awiphi00.tm00.grib2           Grid 243 : HI-Pac 0.4-degree
-                            !   nam.t00z.awp21100.tm00.grib2           Grid 211 : CONUS 80-km
-                            !   nam.t00z.awp24200.tm00.grib2           Grid 242 : AK 11.25-km (how different from nam.t00z.awak3d00.tm00.grib2?)
-                            !   nam.t00z.awphys00.tm00.grib2           Grid 218 : CONUS 12-km (how different from nam.t00z.awip1200.tm00.grib2?)
-                            !   nam.t00z.bgrd3d00.tm00.grib2           Grid 190 : N.Amer/C.Amer/Arctic 0.126-degrees
-                            !                                                      B-grid on rotated latitude/longitude grid
-                            !   nam.t00z.grbgrd00.tm00.grib2           Grid 104 : AK 91-km PS
-                            !   nam.t00z.priconest.hiresf00.tm00.grib2 Grid 194 : PR 2.5-km
 
                             ! Other global forecast files produced around the world, but not included:
                             !   Global Environmental Multiscale Model (GEM), often known as the CMC, from Canada
@@ -1417,7 +1406,7 @@
         fill_value_sp = -9999.0_sp
       elseif (MR_iwindformat == 4) then
         ! NAM Regional North America 221 32 km North America files
-          ! http://motherlode.ucar.edu/native/conduit/data/nccf/com/nam/prod/
+          !  Discontinued as of November, 2026. Please use HRRR instead.
           !   nam.t00z.awip3200.tm00.grib2
 
         if(MR_iversion == -1)MR_iversion = 0 ! forecasts are all v.0
@@ -1460,7 +1449,7 @@
 
       elseif (MR_iwindformat == 5) then
         ! NAM216 AK 45km
-          ! http://motherlode.ucar.edu/native/conduit/data/nccf/com/nam/prod/
+          !  Discontinued as of November, 2026. Please use HRRR instead.
           !  nam.t00z.awipak00.tm00
 
         if(MR_iversion == -1)MR_iversion = 0 ! forecasts are all v.0
@@ -1504,8 +1493,8 @@
 
       elseif (MR_iwindformat == 6) then
         ! NAM Regional 90 km grid 104
-        !  ftp://ftp.ncep.noaa.gov/pub/data/nccf/com/nam/prod
-        !    nam.t00z.grbgrd00.tm00
+          !  Discontinued as of November, 2026. Please use HRRR instead.
+          !    nam.t00z.grbgrd00.tm00
 
         if(MR_iversion == -1)MR_iversion = 0 ! forecasts are all v.0
         do io=1,MR_nio;if(MR_VB(io) <= verbosity_info)then
@@ -1548,7 +1537,7 @@
 
       elseif (MR_iwindformat == 7) then
         ! CONUS 212 40km
-          !  ftp://ftp.ncep.noaa.gov/pub/data/nccf/com/nam/prod/
+          !  Discontinued as of November, 2026. Please use HRRR instead.
           !    nam.t00z.awp21100.tm00
 
         if(MR_iversion == -1)MR_iversion = 0 ! forecasts are all v.0
@@ -1593,7 +1582,7 @@
 
       elseif (MR_iwindformat == 8) then
         ! CONUS 218 (12km)
-          ! ftp://ftp.ncep.noaa.gov/pub/data/nccf/com/nam/prod/
+          !  Discontinued as of November, 2026. Please use HRRR instead.
           !   nam.t00z.awphys00.grb2.tm00
 
         if(MR_iversion == -1)MR_iversion = 0 ! forecasts are all v.0
@@ -1627,7 +1616,7 @@
 
       elseif (MR_iwindformat == 9) then
         ! CONUS 227 (5.08 km)
-          !  http://motherlode.ucar.edu/native/conduit/data/nccf/com/nam/prod/
+          !  Discontinued as of November, 2026. Please use HRRR instead.
           !    nam.t00z.conusnest.hiresf00.tm00
 
         if(MR_iversion == -1)MR_iversion = 0 ! forecasts are all v.0
@@ -1676,7 +1665,7 @@
 
       elseif (MR_iwindformat == 10)then
         ! NAM 242 11.25 km AK
-          !  http://motherlode.ucar.edu/native/conduit/data/nccf/com/nam/prod/
+          !  Discontinued as of November, 2026. Please use HRRR instead.
           !    nam.t00z.awipak00.tm00
 
         if(MR_iversion == -1)MR_iversion = 0 ! forecasts are all v.0
@@ -1716,7 +1705,7 @@
 
       elseif (MR_iwindformat == 11)then
         ! NAM 196 2.5 km HI
-          !  ftp://ftp.ncep.noaa.gov/pub/data/nccf/com/nam/prod/
+          !  Discontinued as of November, 2026. Please use HRRR instead.
           !    nam.t00z.hawaiinest.hiresf00.tm0
 
         if(MR_iversion == -1)MR_iversion = 0 ! forecasts are all v.0
@@ -1764,7 +1753,7 @@
 
       elseif (MR_iwindformat == 12)then
         ! NAM 198 5.953 km AK
-          !  ftp://ftp.ncep.noaa.gov/pub/data/nccf/com/nam/prod/ (this is actually now 91)
+          !  Discontinued as of November, 2026. Please use HRRR instead.
           !    nam.t00z.alaskanest.hiresf00.tm00
 
         if(MR_iversion == -1)MR_iversion = 0 ! forecasts are all v.0
@@ -1815,14 +1804,9 @@
 
       elseif (MR_iwindformat == 13)then  ! NAM 91 2.976 km AK
         ! NAM 91 2.976 km AK
-          !  ftp://ftp.ncep.noaa.gov/pub/data/nccf/com/nam/prod/
+          !  Discontinued as of November, 2026. Please use HRRR instead.
           !    nam.t00z.alaskanest.hiresf00.tm00
           !
-          ! Note: the dimension names given below are those generated by netcdf-java 4.5
-          !       acting on the truncated GRIB files generated by get_nam91.sh which
-          !       uses get_inv.pl to get just the GRIB layers needed.
-          !       This is relavent because the numbering of the isobaric dimensions
-          !       appears to be in the order they are processed in the GRIB file.
 
         if(MR_iversion == -1)MR_iversion = 0 ! forecasts are all v.0
         do io=1,MR_nio;if(MR_VB(io) <= verbosity_info)then
@@ -1873,7 +1857,7 @@
               MR_iwindformat == 15) then
         ! CONUS 1227 (3.0 km)
           !  14
-          !  nam.t00z.conusnest.hiresf00.tm00.grib2.nc
+          !  Discontinued as of November, 2026. Please use HRRR instead.
           !  15
           !  hrrr.t00z.wrfprsf00.grib2
 
@@ -1924,8 +1908,6 @@
 
       elseif (MR_iwindformat == 16)then
         ! HRRR 3.0 km AK
-          !  http://motherlode.ucar.edu/native/conduit/data/nccf/com/nam/prod/
-          !    nam.t00z.awipak00.tm00
 
         if(MR_iversion == -1)MR_iversion = 0 ! forecasts are all v.0
         do io=1,MR_nio;if(MR_VB(io) <= verbosity_info)then
@@ -2139,6 +2121,7 @@
 
       elseif (MR_iwindformat == 25)then
          ! NCEP/NCAR reanalysis 2.5 degree files
+          !  Discontinued as of March, 2026. Please use CORe instead.
 
         if(MR_iversion == -1)MR_iversion = 0 !
         do io=1,MR_nio;if(MR_VB(io) <= verbosity_info)then

@@ -1,5 +1,5 @@
 #!/bin/bash
-  
+
 #      This file is a component of the volcanic ash transport and dispersion model Ash3d,
 #      written at the U.S. Geological Survey by Hans F. Schwaiger (hschwaiger@usgs.gov),
 #      Larry G. Mastin (lgmastin@usgs.gov), and Roger P. Denlinger (roger@usgs.gov).
@@ -19,9 +19,9 @@
 #      technical support to users of this software.
 
 # Shell script that downloads core data files for the date supplied on the command line.
-# This script is takes four command-line arguments
+# This script is called from autorun_core.sh and takes three command-line arguments
 #   get_core.sh YYYY MM DD
-# This script uses the python download script provided by NOAA at:
+# This script uses a modified copy (forcing IPV4) of the python download script provided by NOAA at:
 #  https://ftp.cpc.ncep.noaa.gov/CORe/get_core/get_core.py
 #
 # Check environment variables WINDROOT and USGSROOT
@@ -85,3 +85,11 @@ ${SCRIPTDIR}/get_core.py pgb ${yyyymmdd}21 1 1 '(HGT|UGRD|VGRD|VVEL|TMP):(1000|9
 # Use this to convert to netcdf if you want
 #/opt/USGS/bin/autorun_scripts/grib2nc.sh pgb.${yyyymmdd}00.grb 
 
+echo "finished downloading CORe wind files"
+t1=`date`
+echo "download start: $t0"
+echo "download   end: $t1"
+echo "++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++"
+echo "finished get_core.sh ${YYYY} ${MM} ${DD}"
+echo `date`
+echo "++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++"
